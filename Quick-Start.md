@@ -112,7 +112,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
     std::error_code error_code;
     application.Initialize(error_code);
 
-    if (error_code) {
+    if (! zaf::IsSucceeded(error_code)) {
         return error_code.value();
     }
 
