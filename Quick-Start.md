@@ -98,6 +98,7 @@ The quick start tutorial for zaf is end here. Following is the complete code.
 ```cpp
 #include <Windows.h>
 #include <zaf/application.h>
+#include <zaf/base/error.h>
 #include <zaf/control/button.h>
 #include <zaf/control/label.h>
 #include <zaf/control/text_box.h>
