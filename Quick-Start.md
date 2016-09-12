@@ -14,7 +14,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
     std::error_code error_code;
     application.Initialize(error_code);
 
-    if (error_code) {
+    if (! zaf::IsSucceeded(error_code)) {
         return error_code.value();
     }
 
@@ -22,7 +22,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
     return 0;
 }
 ```
-We obtain the singleton instance of `zaf::Application` from `zaf::GetApplication` function, and then call its `Initialize` method to initialize. In zaf, error information is represented by `std::error_code`, and is returned by an ouptut parameter.
+We obtain the singleton instance of `zaf::Application` from `zaf::GetApplication` function, and then call its `Initialize` method to initialize. In zaf, error information is represented by `std::error_code`, and is returned by an ouptut parameter.  It is recommended to use `zaf::IsSucceeded` function to determine whether the `std::error_code` object represents success, because it may contain a `HRESULT` value. 
 
 After successful initialization, we call `Run` method to make the application runs. This method would not return until `zaf::Application::Terminate` method is called or the main window is closed. When it returns, the application is ended as well.
 
