@@ -1,3 +1,3 @@
 Welcome to the zaf wiki!
 
-[Table](Table of Contents.md)
+[Table](Table-of-Contents.md)
