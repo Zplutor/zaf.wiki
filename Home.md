@@ -1,3 +1,3 @@
 Welcome to the zaf wiki!
 
-[Table](Table-of-Contents.md)
+[Table](https://github.com/Zplutor/zaf/wiki/Table-of-Contents.md)
