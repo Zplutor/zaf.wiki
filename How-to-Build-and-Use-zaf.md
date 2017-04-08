@@ -1,5 +1,3 @@
-# How to Build and Use zaf
-
 zaf is developed on Visual Studio directly. Thus to build zaf, just open the solution file `zaf.sln` and build the project `zaf` with proper configuration.
 
 zaf is a static linked library, the building result is located in `out` directory, `out\Debug\zaf.lib` e.g..

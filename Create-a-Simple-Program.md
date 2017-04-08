@@ -1,5 +1,3 @@
-# Create a Simple Program
-
 This article will create a simple program, to demonstrate the basic usage of zaf. The program is a dummy login program, like the picture shows below:
 
 ![](Create-a-Simple-Program_0.png)

@@ -1,5 +1,3 @@
-# Introduction
-
 zaf is an open source Windows UI library, aims to build a simple and efficient development framework.
 
 zaf adopts modern C++ technologies. Benefited by the new standard components and language features, using zaf can improve development productivity effectively.

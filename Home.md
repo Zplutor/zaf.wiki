@@ -1,5 +1,7 @@
 Welcome to the zaf wiki!
 
+## Table of Contents
+
 * Quick Start
 	* [Introduction](Introduction)
 	* [How to Build and Use zaf](How-to-Build-and-Use-zaf)
