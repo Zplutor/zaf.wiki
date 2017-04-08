@@ -1,3 +1,6 @@
 Welcome to the zaf wiki!
 
-[Table](https://github.com/Zplutor/zaf/wiki/Table-of-Contents)
+* Quick Start
+	* [Introduction](Introduction)
+	* [How to Build and Use zaf](How-to-Build-and-Use-zaf)
+	* [Create a Simple Program](Create-a-Simple-Program)
