@@ -18,10 +18,11 @@ template<typename ObjectType, typename... ArgumentTypes>
 std::shared_ptr<ObjectType> Create(ArgumentTypes&&... arguments);
 ```
 
-If `ObjectType` is a derived class of `zaf::Window` of `zaf::Control`, this method is actually a wrapper to call `std::make_shared` and `Initialize`, as shown below:
+If `ObjectType` is a derived class of `zaf::Window` or `zaf::Control`, this method is actually a wrapper to call `std::make_shared` and `Initialize`, as shown below:
 ```cpp
 template<typename ObjectType, typename... ArgumentTypes>
 std::shared_ptr<ObjectType> Create(ArgumentTypes&&... arguments) {
+
     auto object = std::make_shared<ObjectType>(std::forward(argumens)...);
     object->Initialize();
     return object;
@@ -32,6 +33,7 @@ And if `ObjectType` is other types, this method calls `std::make_shared` directl
 ```cpp
 template<typename ObjectType, typename... ArgumentTypes>
 std::shared_ptr<ObjectType> Create(ArgumentTypes&&... arguments) {
+    
     return std::make_shared<ObjectType>(std::forward(argumens)...);
 }
 ```
