@@ -9,4 +9,4 @@ Welcome to the zaf wiki!
 * Programming Guide
 	* Programming Conventions
 		* [Object Creating](Object-Creating)
-		* [Error Handling](Object-Handling)
+		* [Error Handling](Error-Handling)
