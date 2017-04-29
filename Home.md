@@ -10,3 +10,5 @@ Welcome to the zaf wiki!
 	* Programming Conventions
 		* [Object Creating](Object-Creating)
 		* [Error Handling](Error-Handling)
+	* Graphic
+		* [Graphic Resources](Graphic-Resources)
