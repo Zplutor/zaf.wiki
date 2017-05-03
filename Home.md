@@ -12,3 +12,4 @@ Welcome to the zaf wiki!
 		* [Error Handling](Error-Handling)
 	* Graphic
 		* [Graphic Resources](Graphic-Resources)
+		* [Edge of Graphic](Edge-of-Graphic)
