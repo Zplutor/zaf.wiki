@@ -13,3 +13,5 @@ Welcome to the zaf wiki!
 	* Graphic
 		* [Graphic Resources](Graphic-Resources)
 		* [Edge of Graphic](Edge-of-Graphic)
+	* Control
+		* [Components of Control](Components-of-Control)
