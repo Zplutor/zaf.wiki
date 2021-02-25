@@ -9,7 +9,6 @@ Welcome to the zaf wiki!
 * Programming Guide
 	* Programming Conventions
 		* [Object Creating](Object-Creating)
-		* [Error Handling](Error-Handling)
 	* Graphic
 		* [Graphic Resources](Graphic-Resources)
 		* [Edge of Graphic](Edge-of-Graphic)
