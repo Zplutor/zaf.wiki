@@ -138,9 +138,9 @@ In this example, all controls use manual layout. We set position and size to eac
 
 # Handle Button Click Event
 
-The last thing needed to do is to handle the button click event. We can see that in the code shows above, `zaf::Button` has `ClickEvent()` and we subscribe to it with `OnSignInClick` function. We can also see that the return value is add to `sign_in_button->Subscriptions()` to keep it valid.
+The last thing needed to do is to handle the button click event. We can see that in the code shows above, `zaf::Button` has `ClickEvent()` and we subscribe to it with `OnSignInClick()` function. We can also see that the return value is added to `sign_in_button->Subscriptions()` to keep it valid.
 
-Here is the implementation of `OnSignInClick`:
+Here is the implementation of `OnSignInClick()`:
 
 ```cpp
 static void OnSignInClick(
