@@ -1,11 +1,10 @@
 Welcome to the zaf wiki!
 
-## Table of Contents
+# Table of Contents
 
 * Quick Start
-	* [Introduction](Introduction)
 	* [How to Build and Use zaf](How-to-Build-and-Use-zaf)
-	* [Create a Simple Program](Create-a-Simple-Program)
+	* [Create a Simple Application](Create-a-Simple-Application)
 * Programming Guide
 	* Programming Conventions
 		* [Object Creating](Object-Creating)

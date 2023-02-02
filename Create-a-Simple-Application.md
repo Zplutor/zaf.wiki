@@ -1,43 +1,41 @@
-This article will create a simple program, to demonstrate the basic usage of zaf. The program is a dummy login program, like the picture shows below:
+In this article, we are going to create a simple aplication using zaf, demonstrating the basic usage of zaf. The application is a dummy login application, like the picture shows below:
 
-![](Create-a-Simple-Program_0.png)
+![](Create-a-Simple-Application_0.png)
 
-The complete code of this program is located in `example\login` directory, you can build and run the project directly.
+Complete codes of this application locate in `example\login` directory, you can build and run the project directly.
 
-## Initialize zaf
-Firstly, we need to initialize zaf and make it runs. Obviously, these works should be done at the entry point - `WinMain` function, as the code shows below:
+# Initialize Zaf
+
+First, we need to initialize zaf and make it runs. Obviously, these works should be done at the entry point `WinMain` function, as the code shows below:
+
 ```cpp
 int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nCmdShow) {
 
-    zaf::Application& application = zaf::GetApplication();
+    zaf::Application& application = zaf::Application::Instance();
 
     //Initialize the application.
-    std::error_code error_code;
-    application.Initialize(error_code);
+    zaf::InitializeParameters initialize_parameters;
+    application.Initialize(initialize_parameters);
 
-    //Exit if the initialization is failed.
-    if (! zaf::IsSucceeded(error_code)) {
-        return error_code.value();
-    }
+    //Register begin run event, do something when the event triggers.
+    application.Subscriptions() += application.BeginRunEvent().Subscribe(OnBeginRun);
 
-    //Register the begin run event, do something when the event triggers.
-    application.GetBeginRunEvent().AddListener(OnBeginRun);
-
-    //Begin to run.
+    //Run application.
     application.Run();
     return 0;
 }
 ```
 
-We obtain the singleton instance of `zaf::Application` from `zaf::GetApplication` function, and then call its `Initialize` method to initialize. And then check if the initialization succeeds, if not then exit the program.
+We obtain the singleton instance of `zaf::Application` from `zaf::Application::Instance()`, and then call its `Initialize()` method to initialize. Note that we pass a `zaf::InitializeParameters` object as an argument, it is used to control some initialization behavior, but we don't need it in this example, so we just leave it unmodified.
 
-In zaf, error information is represented by `std::error_code`, and is returned by an output parameter. It is recommended to use `zaf::IsSucceeded` function to determine whether the `std::error_code` object represents success, because it may contain a `HRESULT` value.
+After initialization, we subscribe `BeginRunEvent()` of application, this event is triggered when application begins to run. As a corresponding event, `EndRunEvent()` is triggered when application ends running. We should do some initialization (such as create and show main window) on begin run event and do some cleanup on end run event.
 
-After successful initialization, we register the BeginRun event of `zaf::Application`. This event is triggered when zaf begins to run.  As a corresponding event, EndRun is triggered when zaf ends running. We should do some initialization (such as create and show the main window) on BeginRun, and do dome cleanup on EndRun.
+Note that we must add the return value of `Subscribe()` into `application.Subscriptions()` to keep it valid, otherwise the subscription would be cancelled.
 
-Finally, we call `Run` method to make zaf runs. This method would not return until `zaf::Application::Terminate` method got called or the main window is closed. When it returns, the application is ended as well.
+Finally, we call `Run()` method to make application runs. This method would not return until `zaf::Application::Terminate()` method got called or the main window is closed. When it returns, the application is ended as well.
 
-## Create the Main Window
+# Create Main Window
+
 Here is the implementation of `OnBeginRun`, we create and show the main window in this function.
 ```cpp
 static void OnBeginRun(zaf::Application& application) {
@@ -81,7 +79,7 @@ Another point should be focused is SetMainWindow method, a window becomes the tr
 
 Every window has a default root control, which can be obtain with `GetRootControl` method. Child controls can be displayed in the window after they are added to the root control with `AddChild` method.
 
-## Create Controls
+# Create Controls
 The way creating control is the same as  creating window, just like below:
 ```cpp
 static std::vector<std::shared_ptr<zaf::Control>> CreateControls() {
@@ -136,7 +134,7 @@ Is is necessary to point out again that all windows and controls in zaf must be 
 
 In this example, all controls use manual layout. We set the position and size of each control with `SetRect` method.
 
-## Handle Button Click Event
+# Handle Button Click Event
 The last thing needs to do is handling the button click event. We can see that in the code shows above, `zaf::Button` has a Click event and we register `OnSignInClick` function to this event. We can also see that the 
 way registering event in zaf is consistent.
 
