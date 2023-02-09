@@ -6,8 +6,8 @@ Welcome to the zaf wiki!
 	* [How to Build and Use zaf](How-to-Build-and-Use-zaf)
 	* [Create a Simple Application](Create-a-Simple-Application)
 * Programming Guide
-	* Programming Conventions
-		* [Object Creating](Object-Creating)
+	* Basic Concepts
+		* [Object System](Object-System)
 	* Graphic
 		* [Graphic Resources](Graphic-Resources)
 		* [Edge of Graphic](Edge-of-Graphic)
