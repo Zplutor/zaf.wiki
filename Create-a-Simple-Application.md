@@ -1,4 +1,4 @@
-In this article, we are going to create a simple aplication using zaf, demonstrating the basic usage of zaf. The application is a dummy login application, like the picture shows below:
+In this article, we create a simple aplication using zaf, to demonstrate the basic usage of zaf. The application is a dummy login application, like the picture shows below:
 
 ![](Create-a-Simple-Application_0.png)
 
